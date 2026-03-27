@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Park City Wealth Advisors — Welcome Packet</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Cormorant+SC:wght@300;400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest:    #162920;
+    --forest-mid:#1e3a2e;
+    --forest-lt: #2a4e3e;
+    --gold:      #ffffff;
+    --gold-lt:   rgba(255,255,255,0.7);
+    --bg:        #ffffff;
+    --bg-alt:    #f7f7f5;
+    --text:      #2c3530;
+    --text-lt:   #6b7c70;
+    --border:    #e4e8e5;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── COVER ─────────────────────────────────────────────────────── */
+  .cover {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 70% 90%, rgba(255,255,255,0.04) 0%, transparent 45%),
+      radial-gradient(ellipse at 10% 10%, rgba(42,78,62,0.5) 0%, transparent 50%),
+      linear-gradient(150deg, #0f2922 0%, #162920 55%, #0d2218 100%);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 80px 10%;
+    position: relative; overflow: hidden;
+    page-break-after: always;
+  }
+
+  .cover-eyebrow {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: rgba(201,169,110,0.85); margin-bottom: 20px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    color: #f0ece3; line-height: 1.06;
+    font-weight: 300; margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .cover-title em { font-style: italic; }
+
+  .cover-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; color: rgba(240,236,227,0.55);
+    font-weight: 300; max-width: 480px; margin-bottom: 48px;
+    line-height: 1.6; font-style: italic;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .cover-divider {
+    width: 48px; height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.7), transparent);
+    margin-bottom: 36px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .cover-meta {
+    display: flex; gap: 48px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.35s ease both;
+    margin-bottom: 32px;
+  }
+
+  .cover-meta-item .label {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.6rem; letter-spacing: 0.3em;
+    color: var(--gold); margin-bottom: 5px;
+  }
+
+  .cover-meta-item .value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: rgba(240,236,227,0.8);
+    font-weight: 300;
+    border-bottom: 1px dashed rgba(240,236,227,0.25);
+    padding-bottom: 2px; min-width: 140px;
+  }
+
+  .cover-note-label {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.6rem; letter-spacing: 0.3em;
+    color: var(--gold); margin-bottom: 6px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .cover-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: rgba(240,236,227,0.65);
+    font-style: italic; font-weight: 300;
+    border-bottom: 1px dashed rgba(240,236,227,0.2);
+    padding-bottom: 3px; max-width: 380px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .cover-bottom-bar {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.1), transparent);
+  }
+
+  /* ── SECTION WRAPPER ────────────────────────────────────────────── */
+  .section { padding: 80px 10%; position: relative; background: var(--bg); }
+  .section-alt { background: var(--bg-alt); }
+
+  .section-header {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 48px;
+  }
+
+  .section-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--forest); color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 400;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-eyebrow {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.62rem; letter-spacing: 0.3em;
+    color: var(--gold); margin-bottom: 4px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: var(--forest); font-weight: 400; line-height: 1.2;
+  }
+
+  /* ── SECTION 1: WELCOME ─────────────────────────────────────────── */
+  .welcome-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+  }
+
+  .welcome-text p { color: var(--text); margin-bottom: 18px; font-size: 15px; line-height: 1.8; }
+  .welcome-text p strong { color: var(--forest); font-weight: 700; }
+
+  .welcome-signature {
+    margin-top: 32px; padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .signature-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: var(--forest); font-weight: 400;
+  }
+
+  .signature-title {
+    font-size: 0.72rem; color: var(--text-lt);
+    letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px;
+  }
+
+  .welcome-values {
+    background: var(--forest); border-radius: 16px;
+    padding: 36px 32px; color: #f0ece3;
+  }
+
+  .welcome-values h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; color: var(--gold);
+    margin-bottom: 28px; font-weight: 400; font-style: italic;
+  }
+
+  .value-item {
+    display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px;
+  }
+  .value-item:last-child { margin-bottom: 0; }
+
+  .value-icon {
+    width: 32px; height: 32px; border-radius: 7px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+
+  .value-text .vtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.98rem; color: var(--gold-lt); margin-bottom: 3px; font-weight: 500;
+  }
+
+  .value-text .vdesc {
+    font-size: 0.8rem; color: rgba(240,236,227,0.55); line-height: 1.6;
+  }
+
+  /* ── SECTION 2: ROADMAP ─────────────────────────────────────────── */
+  .roadmap-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+
+  .roadmap-track { position: relative; padding-left: 40px; }
+
+  .roadmap-track::before {
+    content: '';
+    position: absolute; left: 14px; top: 0; bottom: 0; width: 1px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(22,41,32,0.2) 100%);
+  }
+
+  .roadmap-step {
+    position: relative; margin-bottom: 24px;
+    background: #fff; border-radius: 12px;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(22,41,32,0.05);
+    transition: box-shadow 0.2s;
+  }
+
+  .roadmap-step:hover { box-shadow: 0 6px 22px rgba(22,41,32,0.1); }
+
+  .roadmap-dot {
+    position: absolute; left: -34px; top: 20px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--forest); border: 2px solid rgba(255,255,255,0.6);
+  }
+
+  .step-header {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;
+  }
+
+  .step-label {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.6rem; letter-spacing: 0.26em; color: var(--gold);
+  }
+
+  .step-badge {
+    font-size: 0.68rem; padding: 2px 9px; border-radius: 20px;
+    background: #eef3f0; color: var(--forest); font-weight: 700;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--forest); margin-bottom: 5px; font-weight: 400;
+  }
+
+  .step-desc { font-size: 0.82rem; color: var(--text-lt); line-height: 1.7; }
+
+  .meetings-intro { margin-top: 0; padding-top: 0; }
+
+  .meetings-intro h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem; color: var(--forest); margin-bottom: 10px; font-weight: 400;
+  }
+
+  .meetings-intro > p {
+    font-size: 0.88rem; color: var(--text-lt); max-width: 480px;
+    margin-bottom: 24px; line-height: 1.8;
+  }
+
+  .meeting-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .meeting-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    box-shadow: 0 2px 10px rgba(22,41,32,0.05);
+    display: flex; flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .meeting-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(22,41,32,0.1); }
+
+  .mc-num {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.6rem; letter-spacing: 0.26em; color: var(--gold); margin-bottom: 7px;
+  }
+
+  .mc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: var(--forest); margin-bottom: 7px; font-weight: 400;
+  }
+
+  .mc-desc { font-size: 0.8rem; color: var(--text-lt); line-height: 1.7; flex: 1; }
+
+  /* ── SECTION 3: ONGOING ─────────────────────────────────────────── */
+  .ongoing-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+
+  .ongoing-card {
+    background: #fff; border-radius: 14px;
+    padding: 26px 20px; border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(22,41,32,0.05);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .ongoing-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(22,41,32,0.1); }
+
+  .ongoing-icon {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: #eef3f0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin: 0 auto 13px;
+  }
+
+  .ongoing-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: var(--forest); margin-bottom: 7px; font-weight: 400;
+  }
+
+  .ongoing-card p { font-size: 0.78rem; color: var(--text-lt); line-height: 1.6; }
+
+  .ongoing-note {
+    margin-top: 32px; background: var(--forest);
+    border-radius: 14px; padding: 26px 34px;
+    color: #f0ece3;
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+
+  .ongoing-note p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic;
+    color: rgba(240,236,227,0.8); line-height: 1.7;
+    flex: 1; min-width: 240px;
+  }
+
+  .ongoing-note strong { color: var(--gold-lt); font-style: normal; }
+
+  /* ── SECTION 4: TEAM ─────────────────────────────────────────────── */
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px,1fr)); gap: 22px; }
+
+  .team-card {
+    background: #fff; border-radius: 14px;
+    overflow: visible; border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(22,41,32,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .team-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(22,41,32,0.1); }
+
+  .team-card-top {
+    height: 70px;
+    background: linear-gradient(135deg, var(--forest) 0%, var(--forest-lt) 100%);
+    border-radius: 14px 14px 0 0; position: relative;
+  }
+
+  .team-avatar {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: #eef3f0; border: 4px solid #fff;
+    position: absolute; bottom: -32px; left: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; color: var(--forest);
+    box-shadow: 0 4px 12px rgba(22,41,32,0.15);
+  }
+
+  .team-card-body { padding: 42px 20px 20px; }
+
+  .team-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; color: var(--forest); font-weight: 400; margin-bottom: 3px;
+  }
+
+  .team-role {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.6rem; color: var(--gold); letter-spacing: 0.16em; margin-bottom: 13px;
+  }
+
+  .team-contact { display: flex; flex-direction: column; gap: 6px; }
+
+  .team-contact a {
+    font-size: 0.8rem; color: var(--text-lt); text-decoration: none;
+    display: flex; align-items: center; gap: 7px; transition: color 0.2s;
+  }
+
+  .team-contact a:hover { color: var(--forest); }
+
+  .contact-callout {
+    background: var(--forest); border-radius: 14px;
+    padding: 28px 34px; color: #f0ece3; margin-top: 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap;
+  }
+
+  .contact-callout h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; color: var(--gold-lt); margin-bottom: 5px;
+    font-weight: 300; font-style: italic;
+  }
+
+  .contact-callout p { font-size: 0.83rem; color: rgba(240,236,227,0.6); max-width: 380px; }
+  .contact-details { display: flex; flex-direction: column; gap: 9px; }
+  .contact-detail { font-size: 0.83rem; color: var(--gold-lt); display: flex; gap: 9px; align-items: center; }
+
+  /* ── SECTION 5: NEXT STEPS ──────────────────────────────────────── */
+  .next-steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .checklist-group {
+    background: #fff; border-radius: 14px;
+    padding: 26px; border: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(22,41,32,0.05);
+  }
+
+  .checklist-group h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; color: var(--forest); margin-bottom: 16px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 9px; font-weight: 400;
+  }
+
+  .check-item {
+    display: flex; align-items: flex-start; gap: 11px;
+    padding: 9px 0; border-bottom: 1px solid #f0f5f2; cursor: pointer;
+  }
+  .check-item:last-child { border-bottom: none; }
+
+  .checkbox {
+    width: 17px; height: 17px; border-radius: 4px;
+    border: 1.5px solid #c0cfc4; flex-shrink: 0; margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; background: #fff; font-size: 10px; cursor: pointer;
+  }
+
+  .checkbox.checked { background: var(--forest); border-color: var(--forest); color: var(--gold); }
+
+  .check-text { font-size: 0.83rem; color: var(--text); line-height: 1.5; }
+  .check-text.done { text-decoration: line-through; color: var(--text-lt); }
+  .check-sub { font-size: 0.73rem; color: var(--text-lt); margin-top: 2px; }
+
+  /* ── SECTION 6: REFLECTION ──────────────────────────────────────── */
+  .reflection-intro { max-width: 620px; margin-bottom: 40px; }
+  .reflection-intro p { font-size: 0.9rem; color: var(--text-lt); line-height: 1.8; }
+
+  .reflection-cards { display: grid; grid-template-columns: 1fr; gap: 22px; max-width: 720px; }
+
+  .reflection-card {
+    background: #fff; border-radius: 14px;
+    padding: 30px 34px; border-left: 3px solid rgba(22,41,32,0.15);
+    box-shadow: 0 2px 10px rgba(22,41,32,0.05); position: relative;
+  }
+
+  .reflection-card::before {
+    content: '\201C';
+    position: absolute; top: 8px; left: 13px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; color: #eef3f0; line-height: 1;
+  }
+
+  .reflection-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--forest); line-height: 1.65;
+    font-style: italic; font-weight: 300; padding-left: 8px;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────────────────── */
+  footer {
+    background: var(--forest); padding: 34px 10%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 18px; flex-wrap: wrap;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant SC', serif;
+    font-weight: 400; font-size: 0.9rem; color: #f0ece3; letter-spacing: 0.16em;
+  }
+
+  .footer-tag {
+    font-size: 0.63rem; color: var(--gold); letter-spacing: 0.2em;
+    text-transform: uppercase; margin-top: 3px;
+  }
+
+  .footer-legal {
+    font-size: 0.7rem; color: rgba(240,236,227,0.32);
+    max-width: 400px; line-height: 1.6;
+  }
+
+  .footer-links { display: flex; gap: 16px; }
+  .footer-links a {
+    font-size: 0.7rem; color: var(--gold);
+    text-decoration: none; letter-spacing: 0.08em;
+    font-family: 'Cormorant SC', serif;
+  }
+  .footer-links a:hover { text-decoration: underline; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 900px) {
+    .welcome-grid, .roadmap-cols, .meeting-cards, .next-steps-grid { grid-template-columns: 1fr; }
+    .ongoing-grid { grid-template-columns: 1fr 1fr; }
+    .section { padding: 60px 6%; }
+    .cover { padding: 60px 6%; }
+  }
+  @media (max-width: 600px) {
+    .ongoing-grid { grid-template-columns: 1fr; }
+    .cover-meta { flex-direction: column; gap: 18px; }
+    .contact-callout { flex-direction: column; }
+  }
+  @media print {
+    .cover { min-height: 100vh; page-break-after: always; }
+    .section { page-break-inside: avoid; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ COVER ═══════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-eyebrow">Personal Welcome</div>
+  <h1 class="cover-title">Welcome to<br><em>Park City</em><br>Wealth Advisors.</h1>
+  <p class="cover-subtitle">This packet is your guide to getting started — who we are, what to expect, how we work, and the steps ahead.</p>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="label">Prepared For</div>
+      <div class="value">{{client_and_spouse}}</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">Your Advisor</div>
+      <div class="value">Morgan Lemaitre, CFP&reg;</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">Date</div>
+      <div class="value">{{onboarding_date}}</div>
+    </div>
+  </div>
+  <div class="cover-note-label">Personal Note from Morgan</div>
+  <div class="cover-note">{{personal_note}}</div>
+  <div class="cover-bottom-bar"></div>
+</div>
+
+<!-- ═══ SECTION 1: WELCOME ═══════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Introduction</div>
+      <div class="section-title">Welcome &amp; Firm Overview</div>
+    </div>
+  </div>
+  <div class="welcome-grid">
+    <div class="welcome-text">
+      <p>Dear <strong>{{client_and_spouse}}</strong>,</p>
+      <p>On behalf of the entire team at <strong>Park City Wealth Advisors</strong>, welcome. We're genuinely honored you've placed your trust in us — and we don't take that lightly.</p>
+      <p>We built Park City Wealth Advisors around a simple belief: that financial planning done well is deeply personal. Every recommendation we make, every strategy we build, is grounded in your unique story, your goals, and what matters most to you and your family.</p>
+      <p>As your family office, we serve as the strategic quarterback coordinating across every aspect of your financial life — investments, taxes, estate planning, risk management, and beyond. We work alongside your CPA, estate attorney, and other professionals so that every piece fits together seamlessly. You'll never have to wonder if things are aligned. That's our job.</p>
+      <p>This packet is designed to give you a clear picture of who we are, how we work together, and what's ahead in your first few months as a client. If you ever have a question — no matter how small — please reach out. We're here for exactly that.</p>
+      <div class="welcome-signature">
+        <div class="signature-name">Morgan Lemaitre, CFP&reg;</div>
+        <div class="signature-title">Founder &amp; CEO &middot; Park City Wealth Advisors</div>
+      </div>
+    </div>
+    <div class="welcome-values">
+      <h3>Our 8 Value Propositions</h3>
+      <div class="value-item">
+        <div class="value-icon">&#x1F4B0;</div>
+        <div class="value-text">
+          <div class="vtitle">Wealth Management</div>
+          <div class="vdesc">An allocation built around your unique goals — not a template. We architect portfolios across public, private, and alternative markets for long-term compounding.</div>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">&#x1F511;</div>
+        <div class="value-text">
+          <div class="vtitle">Liquidity &amp; Exit Planning</div>
+          <div class="vdesc">As a business owner, you deserve a strategy to propel you forward — even after you hand over the keys. We plan your exit on your terms, from structure to proceeds.</div>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">&#x1F4CB;</div>
+        <div class="value-text">
+          <div class="vtitle">Tax Strategies</div>
+          <div class="vdesc">We create plans to minimize your tax obligation — from loss harvesting to entity structuring.</div>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">&#x1F3DB;&#xFE0F;</div>
+        <div class="value-text">
+          <div class="vtitle">Family Governance &amp; Wealth Transfer</div>
+          <div class="vdesc">We structure the transfer of your wealth efficiently — working alongside estate attorneys to save your family time, money, and heartache.</div>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">&#x1F90D;</div>
+        <div class="value-text">
+          <div class="vtitle">Philanthropic Strategy</div>
+          <div class="vdesc">We help you develop your philanthropic vision with efficiency — from donor-advised funds to charitable trust structures.</div>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">&#x1F6E1;&#xFE0F;</div>
+        <div class="value-text">
+          <div class="vtitle">Insurance Consultation</div>
+          <div class="vdesc">We evaluate policies as financial instruments, not afterthoughts — finding solutions that suit your needs and goals.</div>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">&#x1F4A1;</div>
+        <div class="value-text">
+          <div class="vtitle">Entrepreneurial Guidance</div>
+          <div class="vdesc">We partner with founders on capital structure, growth planning, and executive compensation strategy.</div>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">&#x1F331;</div>
+        <div class="value-text">
+          <div class="vtitle">Second Generation Wealth Education</div>
+          <div class="vdesc">We equip the next generation with financial literacy and tools to steward your legacy for decades to come.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 2: JOURNEY ════════════════════════════════════════════════ -->
+<div class="section section-alt">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Your Journey</div>
+      <div class="section-title">What to Expect — Your Roadmap</div>
+    </div>
+  </div>
+  <div class="roadmap-cols">
+    <div class="roadmap-track">
+      <div class="roadmap-step">
+        <div class="roadmap-dot"></div>
+        <div class="step-header"><div class="step-label">Phase 1</div><div class="step-badge">Weeks 1–2</div></div>
+        <div class="step-title">Intro &amp; Discovery</div>
+        <div class="step-desc">We get to know each other and gather the full picture of your financial life — income, assets, liabilities, goals, and what matters most to you and your family.</div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-dot"></div>
+        <div class="step-header"><div class="step-label">Phase 2</div><div class="step-badge">Weeks 2–3</div></div>
+        <div class="step-title">Roadmap &amp; Alignment</div>
+        <div class="step-desc">Our team builds your personalized financial plan — a strategic roadmap of priorities. We review it together and align on direction before moving forward.</div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-dot"></div>
+        <div class="step-header"><div class="step-label">Phase 3</div><div class="step-badge">Weeks 3–5</div></div>
+        <div class="step-title">Implementation</div>
+        <div class="step-desc">We execute — opening accounts, transferring assets, coordinating with your CPA and estate attorney. Every piece moves in sync.</div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-dot"></div>
+        <div class="step-header"><div class="step-label">Phase 4</div><div class="step-badge">Month 2+</div></div>
+        <div class="step-title">Ongoing Partnership</div>
+        <div class="step-desc">Regular meetings, proactive outreach, and year-round coordination. You'll always know where things stand — and what's coming next.</div>
+      </div>
+    </div>
+    <div>
+      <div class="meetings-intro">
+        <h3>Your Meeting Structure</h3>
+        <p>Over the next few months, we'll work through a structured series of meetings designed to address every aspect of your financial life.</p>
+        <div class="meeting-cards">
+          <div class="meeting-card">
+            <div class="mc-num">Meeting 01</div>
+            <div class="mc-title">Discovery Meeting</div>
+            <div class="mc-desc">Your story, goals, values, and the full picture of your financial life. We listen before we advise.</div>
+          </div>
+          <div class="meeting-card">
+            <div class="mc-num">Meeting 02</div>
+            <div class="mc-title">Plan Presentation</div>
+            <div class="mc-desc">Your personalized financial roadmap — covering investments, taxes, estate, and risk management.</div>
+          </div>
+          <div class="meeting-card">
+            <div class="mc-num">Meeting 03</div>
+            <div class="mc-title">Implementation</div>
+            <div class="mc-desc">Aligning accounts, funding strategies, and coordinating with your professional team.</div>
+          </div>
+          <div class="meeting-card">
+            <div class="mc-num">Meeting 04</div>
+            <div class="mc-title">30-Day Check-In</div>
+            <div class="mc-desc">A focused follow-up to confirm everything is on track, answer questions, and refine as needed.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 3: ONGOING SERVICE ═══════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Ongoing Service</div>
+      <div class="section-title">Your Year-Round Advisory Rhythm</div>
+    </div>
+  </div>
+  <div class="ongoing-grid">
+    <div class="ongoing-card">
+      <div class="ongoing-icon">&#x1F4CA;</div>
+      <h4>Annual Full Review</h4>
+      <p>Plan updates, investment review, tax positioning, and any life changes since we last met.</p>
+    </div>
+    <div class="ongoing-card">
+      <div class="ongoing-icon">&#x1F4AC;</div>
+      <h4>Mid-Year Check-In</h4>
+      <p>Lighter touch to surface emerging needs, share quick updates, and stay connected.</p>
+    </div>
+    <div class="ongoing-card">
+      <div class="ongoing-icon">&#x1F343;</div>
+      <h4>Year-End Planning</h4>
+      <p>Tax-loss harvesting, Roth conversions, charitable giving, insurance renewals, and goal-setting.</p>
+    </div>
+    <div class="ongoing-card">
+      <div class="ongoing-icon">&#x2705;</div>
+      <h4>Year-End Wrap-Up</h4>
+      <p>Confirm final actions and make sure nothing slips through the cracks before the new year.</p>
+    </div>
+  </div>
+  <div class="ongoing-note">
+    <p><strong>Year-round coordination.</strong> Beyond scheduled meetings, we proactively coordinate across your professional team — CPA, estate attorney, insurance specialists — so every strategy stays aligned. You'll also receive timely reminders for important financial to-dos throughout the year.</p>
+  </div>
+</div>
+
+<!-- ═══ SECTION 4: TEAM ═══════════════════════════════════════════════════ -->
+<div class="section section-alt">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Your Team</div>
+      <div class="section-title">The People Behind Your Plan</div>
+    </div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-card-top"><div class="team-avatar">&#x1F464;</div></div>
+      <div class="team-card-body">
+        <div class="team-name">Morgan Lemaitre, CFP&reg;</div>
+        <div class="team-role">Founder &amp; Chief Executive Officer</div>
+        <div class="team-contact">
+          <a href="mailto:grow@parkcitywealthadvisors.com">&#x2709;&#xFE0F; grow@parkcitywealthadvisors.com</a>
+          <a href="tel:4355005979">&#x1F4DE; (435) 500-5979</a>
+          <a href="https://calendly.com/morgan-v1m/30-minute-client-review-meeting" target="_blank">&#x1F4C5; Schedule a Meeting</a>
+        </div>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-card-top"><div class="team-avatar">&#x1F464;</div></div>
+      <div class="team-card-body">
+        <div class="team-name">Josh Flade, CFA&reg;</div>
+        <div class="team-role">Chief Investment Officer</div>
+        <div class="team-contact">
+          <a href="mailto:grow@parkcitywealthadvisors.com">&#x2709;&#xFE0F; grow@parkcitywealthadvisors.com</a>
+          <a href="tel:4355005979">&#x1F4DE; (435) 500-5979</a>
+        </div>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-card-top"><div class="team-avatar">&#x1F464;</div></div>
+      <div class="team-card-body">
+        <div class="team-name">Megan</div>
+        <div class="team-role">Park City Wealth Advisors</div>
+        <div class="team-contact">
+          <a href="mailto:grow@parkcitywealthadvisors.com">&#x2709;&#xFE0F; grow@parkcitywealthadvisors.com</a>
+          <a href="tel:4355005979">&#x1F4DE; (435) 500-5979</a>
+        </div>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-card-top"><div class="team-avatar">&#x1F464;</div></div>
+      <div class="team-card-body">
+        <div class="team-name">Melissa</div>
+        <div class="team-role">Park City Wealth Advisors</div>
+        <div class="team-contact">
+          <a href="mailto:grow@parkcitywealthadvisors.com">&#x2709;&#xFE0F; grow@parkcitywealthadvisors.com</a>
+          <a href="tel:4355005979">&#x1F4DE; (435) 500-5979</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-callout">
+    <div>
+      <h3>We're always available.</h3>
+      <p>Our team is available Monday through Friday. Don't hesitate to call, text, or email — we're here for exactly that.</p>
+    </div>
+    <div class="contact-details">
+      <div class="contact-detail">&#x1F310; parkcitywealthadvisors.com</div>
+      <div class="contact-detail">&#x1F4DE; (435) 500-5979</div>
+      <div class="contact-detail">&#x1F4CD; 1389 Center Drive, Suite 200, Park City, UT 84098</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 5: NEXT STEPS ════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Getting Started</div>
+      <div class="section-title">Your Next Steps</div>
+    </div>
+  </div>
+  <div class="next-steps-grid">
+    <div class="checklist-group">
+      <h3>&#x1F4CB; Before Your Discovery Meeting</h3>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="checkbox">&#x2713;</div>
+        <div><div class="check-text">Read through this welcome packet</div><div class="check-sub">Get familiar with our process and what to expect</div></div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="checkbox">&#x2713;</div>
+        <div><div class="check-text">Reflect on the three questions at the end of this packet</div><div class="check-sub">No right or wrong answers — just honest reflection</div></div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="checkbox">&#x2713;</div>
+        <div><div class="check-text">Gather recent financial statements</div><div class="check-sub">Investment accounts, retirement accounts, tax returns</div></div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="checkbox">&#x2713;</div>
+        <div><div class="check-text">Note your top 3 financial priorities right now</div><div class="check-sub">We'll explore these together in our first meeting</div></div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="checkbox">&#x2713;</div>
+        <div><div class="check-text">Confirm your Discovery Meeting time</div><div class="check-sub">Reach out if you need to reschedule</div></div>
+      </div>
+    </div>
+    <div class="checklist-group">
+      <h3>&#x1F4C2; Documents to Have Ready</h3>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="checkbox">&#x2713;</div>
+        <div><div class="check-text">Last 2 years of tax returns</div><div class="check-sub">Personal and business if applicable</div></div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="checkbox">&#x2713;</div>
+        <div><div class="check-text">Current investment account statements</div><div class="check-sub">Brokerage, retirement, deferred comp</div></div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="checkbox">&#x2713;</div>
+        <div><div class="check-text">Current insurance policies</div><div class="check-sub">Life, disability, long-term care</div></div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="checkbox">&#x2713;</div>
+        <div><div class="check-text">Estate planning documents (if existing)</div><div class="check-sub">Will, trust, powers of attorney</div></div>
+      </div>
+      <div class="check-item" onclick="toggle(this)">
+        <div class="checkbox">&#x2713;</div>
+        <div><div class="check-text">Business ownership documents (if applicable)</div><div class="check-sub">Operating agreement, buy-sell agreement</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 6: REFLECTION ════════════════════════════════════════════ -->
+<div class="section section-alt">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">Before We Begin</div>
+      <div class="section-title">Three Questions Worth Sitting With</div>
+    </div>
+  </div>
+  <div class="reflection-intro">
+    <p>Before our Discovery Meeting, we'd love for you to spend a few quiet minutes with these three questions. There are no right or wrong answers — just honest reflection. These questions help us understand what truly matters to you, so we can build a plan around the life you want to live.</p>
+  </div>
+  <div class="reflection-cards">
+    <div class="reflection-card">
+      <p>Imagine you are financially secure and have enough money for all your needs, now and in the future. How would you live your life?</p>
+    </div>
+    <div class="reflection-card">
+      <p>Imagine your doctor says you have 5 to 10 years left. You remain as healthy as today, but your time is limited. How would you choose to spend it?</p>
+    </div>
+    <div class="reflection-card">
+      <p>Imagine your doctor tells you that you have just one day left. What did you miss out on? Who didn't you become? What didn't you do?</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════════════ -->
+<footer>
+  <div>
+    <div class="footer-name">Park City Wealth Advisors</div>
+    <div class="footer-tag">A Modern Family Office</div>
+  </div>
+  <div class="footer-legal">
+    This document is confidential and prepared exclusively for the named client. Park City Wealth Advisors is a registered investment adviser. Past performance is not indicative of future results.
+  </div>
+  <div class="footer-links">
+    <a href="#">parkcitywealthadvisors.com</a>
+    <a href="#">(435) 500-5979</a>
+  </div>
+</footer>
+
+<script>
+  function toggle(item) {
+    const box = item.querySelector('.checkbox');
+    const txt = item.querySelector('.check-text');
+    box.classList.toggle('checked');
+    txt.classList.toggle('done');
+  }
+</script>
+</body>
+</html>
